@@ -1,0 +1,42 @@
+{
+  "name": "Floral",
+  "author": "Yorks0n",
+  "version": "1.0.0",
+  "keywords": [
+    "floral",
+    "flower",
+    "pebble-app"
+  ],
+  "private": true,
+  "pebble": {
+    "displayName": "Floral",
+    "uuid": "3ebe968b-7b07-4d87-a51b-5db92b53fad0",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "capabilities": [
+      "configurable"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "messageKeys": [
+      "Preset",
+      "DisplayMode",
+      "TapToSwitch"
+    ],
+    "resources": {
+      "media": []
+    }
+  },
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  }
+}
