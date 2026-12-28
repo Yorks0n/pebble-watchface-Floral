@@ -22,7 +22,12 @@ static inline bool is_digit_mode(const FloralScene *s) {
 }
 
 static inline bool is_cutout_mode(const FloralScene *s) {
+#if FLORAL_ENABLE_CUTOUT_MODE
   return s->shape_mode == FLORAL_SHAPE_CUTOUT;
+#else
+  (void)s;
+  return false;
+#endif
 }
 
 // ---------------------------------------------------------------------------
@@ -1230,6 +1235,7 @@ void floral_generate_digit(FloralScene *s, uint8_t digit, GRect rect,
   assign_ornaments(s);
 }
 
+#if FLORAL_ENABLE_CUTOUT_MODE
 void floral_generate_cutout(FloralScene *s, int16_t width, int16_t height, bool is_round,
                             const uint8_t digits[4], const GRect rects[4],
                             uint32_t seed, uint8_t preset) {
@@ -1311,6 +1317,7 @@ void floral_generate_cutout(FloralScene *s, int16_t width, int16_t height, bool 
   build_spanning_forest(s);
   assign_ornaments(s);
 }
+#endif
 
 // ---------------------------------------------------------------------------
 // Step 6 & 7: Hobby Splines & Procedural Botanical Rendering (All 3 Presets)

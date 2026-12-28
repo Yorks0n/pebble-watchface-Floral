@@ -2,6 +2,8 @@
 
 #include <pebble.h>
 
+#define FLORAL_ENABLE_CUTOUT_MODE 0 // Set to 1 to re-enable Cutout Digits mode
+
 typedef enum {
   FLORAL_PRESET_BLOSSOM = 1, // Coral side-profile blossoms + smooth veined leaves (MIT Preset 1)
   FLORAL_PRESET_DAISY   = 2, // Golden radial flowers + serrated leaves (MIT Preset 2)
@@ -21,30 +23,67 @@ typedef enum {
   #define FLORAL_MAX_PATH_LEN   18
   #define FLORAL_MAX_CLIP_VERTS 16
 #elif defined(PBL_PLATFORM_GABBRO)
-  #define FLORAL_MAX_SITES      100
-  #define FLORAL_MAX_CORNERS    224
-  #define FLORAL_MAX_PATHS      84
+  #if FLORAL_ENABLE_CUTOUT_MODE
+    #define FLORAL_MAX_SITES    100
+    #define FLORAL_MAX_CORNERS  224
+    #define FLORAL_MAX_PATHS    84
+  #else
+    #define FLORAL_MAX_SITES    88
+    #define FLORAL_MAX_CORNERS  200
+    #define FLORAL_MAX_PATHS    76
+  #endif
   #define FLORAL_MAX_PATH_LEN   26
   #define FLORAL_MAX_CLIP_VERTS 24
 #elif defined(PBL_PLATFORM_EMERY)
-  #define FLORAL_MAX_SITES      80
-  #define FLORAL_MAX_CORNERS    184
-  #define FLORAL_MAX_PATHS      68
+  #if FLORAL_ENABLE_CUTOUT_MODE
+    #define FLORAL_MAX_SITES    80
+    #define FLORAL_MAX_CORNERS  184
+    #define FLORAL_MAX_PATHS    68
+  #else
+    #define FLORAL_MAX_SITES    70
+    #define FLORAL_MAX_CORNERS  164
+    #define FLORAL_MAX_PATHS    60
+  #endif
   #define FLORAL_MAX_PATH_LEN   24
   #define FLORAL_MAX_CLIP_VERTS 16
+#elif defined(PBL_PLATFORM_CHALK)
+  #if FLORAL_ENABLE_CUTOUT_MODE
+    #define FLORAL_MAX_SITES    62
+    #define FLORAL_MAX_CORNERS  144
+    #define FLORAL_MAX_PATHS    56
+    #define FLORAL_MAX_PATH_LEN 22
+  #else
+    #define FLORAL_MAX_SITES    44
+    #define FLORAL_MAX_CORNERS  104
+    #define FLORAL_MAX_PATHS    44
+    #define FLORAL_MAX_PATH_LEN 20
+  #endif
+  #define FLORAL_MAX_CLIP_VERTS 16
 #else
-  #define FLORAL_MAX_SITES      62
-  #define FLORAL_MAX_CORNERS    144
-  #define FLORAL_MAX_PATHS      56
-  #define FLORAL_MAX_PATH_LEN   22
+  #if FLORAL_ENABLE_CUTOUT_MODE
+    #define FLORAL_MAX_SITES    62
+    #define FLORAL_MAX_CORNERS  144
+    #define FLORAL_MAX_PATHS    56
+    #define FLORAL_MAX_PATH_LEN 22
+  #else
+    #define FLORAL_MAX_SITES    46
+    #define FLORAL_MAX_CORNERS  112
+    #define FLORAL_MAX_PATHS    46
+    #define FLORAL_MAX_PATH_LEN 20
+  #endif
   #define FLORAL_MAX_CLIP_VERTS 16
 #endif
 
 #define FLORAL_MAX_CELL_VERTS   10
 #define FLORAL_MAX_CORNER_NBRS  6
 #define FLORAL_MAX_CORNER_SITES 5
-#define FLORAL_MAX_CONTOURS     13   // 1 screen frame + up to 4 digits * 3 contours (e.g. 88:88)
-#define FLORAL_MAX_SHAPE_PTS    172
+#if FLORAL_ENABLE_CUTOUT_MODE
+  #define FLORAL_MAX_CONTOURS   13   // 1 screen frame + up to 4 digits * 3 contours (e.g. 88:88)
+  #define FLORAL_MAX_SHAPE_PTS  172
+#else
+  #define FLORAL_MAX_CONTOURS   3    // 1 screen frame or 1 digit (up to 3 contours for '8')
+  #define FLORAL_MAX_SHAPE_PTS  48   // max 39 pts for digit '8', 24 pts for round frame
+#endif
 
 typedef struct {
   float x;
